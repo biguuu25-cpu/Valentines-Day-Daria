@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine for Daria</title>
+<style>
+body, html {margin:0; padding:0; overflow:hidden; font-family:'Georgia', serif;}
+canvas {position:fixed; top:0; left:0; z-index:0;}
+.panel {
+    position:absolute; width:100vw; height:100vh;
+    top:0; left:0; background: rgba(255,182,193,0.7);
+    color:white; text-align:center; display:flex;
+    flex-direction:column; justify-content:center; align-items:center;
+    padding:2rem; transition: opacity 0.5s ease; opacity:0; pointer-events:none; z-index:1;
+}
+.panel.active {opacity:1; pointer-events:auto;}
+.panel img {width:250px; height:250px; border-radius:20px; object-fit:cover; margin-bottom:1rem;}
+.panel h1 {font-size:2.5rem; color:#ff1493; margin-bottom:0.2rem;}
+.panel h2 {font-size:1.3rem; margin-bottom:1rem; color:#fff0f5;}
+.panel p {font-size:1.2rem; margin-bottom:2rem;}
+.callout {display:inline-block; padding:1rem 2rem; border-radius:12px; text-decoration:none; font-weight:bold; background:#ff69b4; color:white; transition: transform 0.2s; margin:0.5rem; cursor:pointer;}
+.callout.no {position:absolute; z-index:2;}
+.final-buttons {display:flex; justify-content:center; gap:4rem; position:relative; z-index:1;}
+.callout.yes {position:relative; left:-50px;} /* shift yes left */
+@media(max-width:768px){
+    .panel img {width:180px; height:180px;}
+    h1 {font-size:2rem;}
+    h2 {font-size:1rem;}
+    .callout {padding:0.8rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+<canvas id="heartCanvas"></canvas>
+
+<!-- Panels -->
+<div class="panel active" id="panel1">
+    <img src="cutu1.jpg" alt="">
+    <h1>De ce sa fiu eu Valentinul tau (chiar daca ma cheama Bigu)</h1><h2>Am pregatit 10 motive pentru care eu (Bigulici Pacalici) sa fiu date-ul tau</h2><p></p>
+    <button class="callout next">Apasa ca stiu ca esti curioasa</button>
+</div>
+<!-- Reason panels -->
+<div class="panel" id="panel2"><img src="Puternic3.jpg" alt=""><h1>Sunt frumos și puternic</h1><h2>Ignoră genunchiul stâng</h2><p></p><button class="callout next">Continua</button></div>
+<div class="panel" id="panel3"><img src="put2.jpg" alt=""><h1>Nu mă bășesc</h1><h2>Bine, poate uneori rar (cel puțin nu așa des pe cât aș putea să o fac)</h2><p></p><button class="callout next">Nu te opri</button></div>
+<div class="panel" id="panel4"><img src="rage.png" alt=""><h1>Jucam Monopoly când vrei</h1><h2>Promit să te las să mă bați să nu te superi</h2><p></p><button class="callout next">Mai esti curioasa?</button></div>
+<div class="panel" id="panel5"><img src="bogat.jpg" alt=""><h1>Dispun de fonduri nelimitate</h1><h2>Pot cheltui chiar și peste 10 lei dacă merge totul bine</h2><p></p><button class="callout next">Tentant, stiu!</button></div>
+<div class="panel" id="panel6"><img src="hype.jpg" alt=""><h1>O să mă hype-uiesc cu tn</h1><h2>Ți-l pun în lesă, ți-l fac CĂȚEL</h2><p></p><button class="callout next">CATEL!!!!!</button></div>
+<div class="panel" id="panel7"><img src="driving.jpg" alt=""><h1>Dețin permis de conducere și mașina</h1><h2>Nu și benzină, dar dacă da, bine; în CV sigur mă ajută și aici</h2><p></p><button class="callout next">Nu-ti cer nici bani pe benzina(poate doar jumate)</button></div>
+<div class="panel" id="panel8"><img src="lupu.jpg" alt=""><h1>Lupul și-ar dori să fie alături de tine</h1><h2>Și de lupă (mai mult de ea)</h2><p></p><button class="callout next">Sex</button></div>
+<div class="panel" id="panel9"><img src="amuzant.jpg" alt=""><h1>Sunt amuzant</h1><h2>Pot zice cel puțin 2 glume diferite (inclusiv gluma cu Buzău)</h2><p></p><button class="callout next">HAHAHAHAHAHA</button></div>
+<div class="panel" id="panel10"><img src="gatit.jpg" alt=""><h1>Știu să gătesc</h1><h2>Cunosc o varietate de rețete (sandwich și paste)</h2><p></p><button class="callout next">Inca putin si poti sa apesi pe nu :(</button></div>
+<div class="panel" id="panel11"><img src="iubire.jpg" alt=""><h1>Te iubesc enorm</h1><h2>Ești cea mai șmecheră fată și vreau să mă bucur de ziua asta alături de tine (și de doamne)</h2><p></p><button class="callout next">Stiu ca e vrajeala dar apasa next pls</button></div>
+
+<!-- Question -->
+<div class="panel" id="panel12">
+    <img src="valentin.jpg" alt="">
+    <h1>Intrebare de 1000 de puncte</h1><h2>Will you be my Valentine?</h2><p></p>
+    <div class="final-buttons">
+        <button class="callout yes">Da rege</button>
+    </div>
+    <button class="callout no">Nu paduche</button>
+</div>
+
+<!-- Final -->
+<div class="panel" id="panel13">
+    <img src="yay.gif" alt="">
+    <h1>Asa ma gandeam si eu!</h1><h2>Te iubesc si abia astept 14 februarie <3</h2><p></p>
+</div>
+
+<script>
+// Panel navigation
+let currentPanel = 0;
+const panels = document.querySelectorAll('.panel');
+document.querySelectorAll('.next').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+        panels[currentPanel].classList.remove('active');
+        currentPanel++;
+        panels[currentPanel].classList.add('active');
+    });
+});
+document.querySelector('.yes').addEventListener('click', ()=>{
+    panels[currentPanel].classList.remove('active');
+    currentPanel = panels.length-1;
+    panels[currentPanel].classList.add('active');
+});
+
+// Canvas setup
+const canvas = document.getElementById('heartCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+// Heart class
+class Heart {
+    constructor(cx, cy, radius, speed, color, size, layer){
+        this.cx = cx; this.cy = cy;
+        this.radius = radius;
+        this.angle = Math.random() * 2 * Math.PI;
+        this.speed = speed;
+        this.color = color;
+        this.size = size;
+        this.layer = layer;
+        this.driftX = Math.random() * 2 - 1;
+        this.driftY = Math.random() * 2 - 1;
+    }
+    update() {
+        this.angle += this.speed;
+        this.cx += 0.05 * this.layer * this.driftX;
+        this.cy += 0.05 * this.layer * this.driftY;
+        if(this.cx < 0) this.cx = canvas.width;
+        if(this.cx > canvas.width) this.cx = 0;
+        if(this.cy < 0) this.cy = canvas.height;
+        if(this.cy > canvas.height) this.cy = 0;
+    }
+    draw(ctx){
+        const x = this.cx + this.radius * Math.cos(this.angle);
+        const y = this.cy + this.radius * Math.sin(this.angle);
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(-45 * Math.PI/180);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = 0.3 + 0.2 * Math.sin(this.angle*2);
+        ctx.beginPath();
+        ctx.moveTo(0,0);
+        ctx.lineTo(this.size,0);
+        ctx.lineTo(this.size,this.size);
+        ctx.lineTo(0,this.size);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(this.size/2,0,this.size/2,0,Math.PI*2);
+        ctx.arc(this.size, this.size/2, this.size/2,0,Math.PI*2);
+        ctx.fill();
+        ctx.restore();
+    }
+}
+
+// Hearts
+let hearts = [];
+function generateHearts(){
+    hearts = [];
+    const layers = 3;
+    const colors = ['#ff1493','#ff69b4','#ffc0cb','#ffb6c1','#fff'];
+    for(let l=1;l<=layers;l++){
+        let count = 150 * l;
+        for(let i=0;i<count;i++){
+            const cx = Math.random()*canvas.width;
+            const cy = Math.random()*canvas.height;
+            const radius = 10*l + Math.random()*100/l;
+            const speed = 0.005*l + Math.random()*0.01;
+            const size = 5 + Math.random()*10*l;
+            const color = colors[Math.floor(Math.random()*colors.length)];
+            hearts.push(new Heart(cx, cy, radius, speed, color, size, l));
+        }
+    }
+}
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    hearts.forEach(h => {h.update(); h.draw(ctx);});
+    requestAnimationFrame(animate);
+}
+window.addEventListener('resize', ()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    generateHearts();
+});
+generateHearts();
+animate();
+
+// No button movement
+const noBtn = document.querySelector('.no');
+const yesBtn = document.querySelector('.yes');
+let targetX = 0, targetY = 0;
+let currentX = 0, currentY = 0;
+let isFinalPanelActive = false;
+
+function alignNoWithYes() {
+    const yesRect = yesBtn.getBoundingClientRect();
+    const offset = yesRect.width + 30; // gap to left
+    currentX = yesRect.left + offset;
+    currentY = yesRect.top;
+    targetX = currentX;
+    targetY = currentY;
+    noBtn.style.left = '0px';
+    noBtn.style.top = '0px';
+    noBtn.style.transform = `translate(${currentX}px,${currentY}px)`;
+}
+
+function updateNoButton() {
+    const dx = targetX - currentX;
+    const dy = targetY - currentY;
+    currentX += dx * 0.6; // faster easing
+    currentY += dy * 0.6;
+    noBtn.style.transform = `translate(${currentX}px,${currentY}px)`;
+    requestAnimationFrame(updateNoButton);
+}
+
+// Mouse avoidance
+document.addEventListener('mousemove', e=>{
+    if(!isFinalPanelActive) return;
+    const rect = noBtn.getBoundingClientRect();
+    const dx = e.clientX - (currentX + rect.width/2);
+    const dy = e.clientY - (currentY + rect.height/2);
+    const distance = 300; // larger trigger
+    if(Math.sqrt(dx*dx + dy*dy)<distance){
+        let moveX = currentX + (Math.random()*700 - 350);
+        let moveY = currentY + (Math.random()*700 - 350);
+        moveX = Math.max(0, Math.min(window.innerWidth - rect.width, moveX));
+        moveY = Math.max(0, Math.min(window.innerHeight - rect.height, moveY));
+        targetX = moveX;
+        targetY = moveY;
+    }
+});
+
+const observer = new MutationObserver(()=>{
+    if(panels[currentPanel] === document.getElementById('panel12')){
+        isFinalPanelActive = true;
+        alignNoWithYes();
+    }
+});
+observer.observe(document.body, {subtree:true, attributes:true, attributeFilter:['class']});
+
+updateNoButton();
+</script>
+</body>
+</html>
